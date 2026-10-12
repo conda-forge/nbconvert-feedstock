@@ -2,9 +2,9 @@
 schema_version: 1
 
 context:
-  version: "7.17.1"
+  version: "7.17.2"
   # needed for "soft" `pin_depends`
-  build: "0"
+  build: 0
   python_check_max: "3.14"
   # out-of-band deps
   min_pandoc: "2.9.2"
@@ -20,7 +20,7 @@ recipe:
 
 source:
   url: https://pypi.org/packages/source/n/nbconvert/nbconvert-${{ version }}.tar.gz
-  sha256: 34d0d0a7e73ce3cbab6c5aae8f4f468797280b01fd8bd2ca746da8569eddd7d2
+  sha256: 344a218e8595117ce37396ed025d994f146d076226ebac59255a2fa085ab24d8
 
 build:
   number: ${{ build }}
