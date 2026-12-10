@@ -5,7 +5,7 @@ context:
   version: "7.18.0"
   # needed for "soft" `pin_depends`
   build: 0
-  python_check_max: "3.14"
+  python_check_max: "3.15"
   # out-of-band deps
   min_pandoc: "2.9.2"
   max_pandoc: "4.0.0"
@@ -19,7 +19,7 @@ recipe:
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/n/nbconvert/nbconvert-${{ version }}.tar.gz
+  url: https://files.pythonhosted.org/packages/source/n/nbconvert/nbconvert-${{ version }}.tar.gz
   sha256: f747dcacabe96a73c5ed119517bb393f66bc505574c8cd10d7bbe03db1a0cf4e
 
 build:
@@ -56,7 +56,7 @@ outputs:
     build:
       noarch: python
       script:
-        - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check
+        - ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation --disable-pip-version-check --check-build-dependencies
       python:
         entry_points:
           - jupyter-dejavu = nbconvert.nbconvertapp:dejavu_main
@@ -68,9 +68,7 @@ outputs:
         - pip
       run:
         - beautifulsoup4
-        - bleach-with-css !=5.0.0
         - defusedxml
-        - importlib-metadata >=3.6
         - jinja2 >=3.0
         - jupyter_core >=4.7
         - jupyterlab_pygments
@@ -83,11 +81,19 @@ outputs:
         - pygments >=2.4.1
         - python >=${{ python_min }}
         - traitlets >=5.1
+        - turbohtml >=1.16.1
       run_constraints:
         - pandoc >=${{ min_pandoc }},<${{ max_pandoc }}
         # can't be a `pin_subpackage`: circular dependency
         - nbconvert ==${{ version }}[build=*_${{ build }}]
     tests:
+      - package_contents:
+          strict: true
+          files:
+            -  share/jupyter/nbconvert/templates/**
+          site_packages:
+            - nbconvert/**
+            - nbconvert-${{ version }}.dist-info/**
       - python:
           imports:
             - nbconvert
@@ -118,7 +124,7 @@ outputs:
     requirements:
       run:
         - ${{ pin_subpackage("nbconvert-core", exact=True) }}
-        - pyqtwebengine >=5.5
+        - pyqtwebengine >=5.15
     tests:
       - python:
           imports: nbconvert
