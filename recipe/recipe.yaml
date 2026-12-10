@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "7.17.2"
+  version: "7.18.0"
   # needed for "soft" `pin_depends`
   build: 0
   python_check_max: "3.14"
@@ -20,7 +20,7 @@ recipe:
 
 source:
   url: https://pypi.org/packages/source/n/nbconvert/nbconvert-${{ version }}.tar.gz
-  sha256: 344a218e8595117ce37396ed025d994f146d076226ebac59255a2fa085ab24d8
+  sha256: f747dcacabe96a73c5ed119517bb393f66bc505574c8cd10d7bbe03db1a0cf4e
 
 build:
   number: ${{ build }}
