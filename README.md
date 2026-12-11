@@ -79,7 +79,7 @@ Development: https://github.com/jupyter/nbconvert
 
 Documentation: https://nbconvert.readthedocs.org/
 
-nbconvert with extra packages for browser-based PDF generation
+nbconvert with extra packages for browser-based PDF and HTML generation
 
 Current build status
 ====================
