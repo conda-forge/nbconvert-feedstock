@@ -4,7 +4,7 @@ schema_version: 1
 context:
   version: "7.18.0"
   # needed for "soft" `pin_depends`
-  build: 0
+  build: 1
   python_check_max: "3.15"
   # TODO: remove after https://github.com/conda-forge/pyqt-feedstock/pull/213
   python_check_max_qt: "3.14"
@@ -226,10 +226,11 @@ outputs:
           - jupyter dejavu --help
           - playwright install chromium
           - jupyter nbconvert tests/files/notebook1.ipynb --to webpdf
+          - jupyter nbconvert tests/files/notebook1.ipynb --to webhtml
     about:
       license: BSD-3-Clause
       license_file: LICENSE
-      description: nbconvert with extra packages for browser-based PDF generation
+      description: nbconvert with extra packages for browser-based PDF and HTML generation
       homepage: https://jupyter.org
       repository: https://github.com/jupyter/nbconvert
       documentation: https://nbconvert.readthedocs.org
